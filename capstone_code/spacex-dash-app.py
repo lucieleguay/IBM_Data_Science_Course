@@ -1,3 +1,4 @@
+
 import pandas as pd
 import dash
 from dash import html
@@ -66,14 +67,21 @@ def get_pie_chart(entered_site):
                      title='Total Success Launches By Site')
         return fig
     else:
-        # If specific site selected, show Success vs Failure for that site
+        # 1. Filter the dataframe for the selected site
         filtered_df = spacex_df[spacex_df['Launch Site'] == entered_site]
-        # Count 1s and 0s
+        
+        # 2. Count success (1) and failure (0)
         df_counts = filtered_df['class'].value_counts().reset_index()
+        
+        # 3. Rename columns clearly
         df_counts.columns = ['Outcome', 'Count']
+        
+        # 4. Map the 1/0 to labels
         df_counts['Outcome'] = df_counts['Outcome'].map({1: 'Success', 0: 'Failure'})
         
-        fig = px.pie(df_counts, values='count', 
+        # 5. Create the pie chart - MATCH 'Count' HERE
+        fig = px.pie(df_counts, 
+                     values='Count',  # Capital 'C' to match the column name above
                      names='Outcome', 
                      title=f'Total Success Launches for site {entered_site}')
         return fig
